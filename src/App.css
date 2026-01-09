@@ -1,0 +1,230 @@
+/* src/App.css */
+.app {
+  width: 100vw;
+  height: 100dvh; /* Better mobile support */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffd1dc, #d1f0ff, #e0d1ff);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+.heart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+.heart {
+  font-size: 8rem;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
+  transition: transform 0.3s ease;
+}
+
+.heart:hover {
+  transform: scale(1.1);
+}
+
+.click-text {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  color: #5a5a5a;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 2px;
+}
+
+.message-container {
+  animation: fadeIn 1s ease-out forwards;
+  text-align: center;
+  z-index: 10;
+  padding: 1.5rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  max-width: 90vw;
+}
+
+/* Updated heading style */
+.birthday-heading {
+  font-size: 3.4rem;
+  color: #ff6b9d;
+  margin: 0 0 1.8rem 0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  line-height: 1.2;
+  padding: 0 1rem;
+  max-width: 100%;
+}
+
+.msg-button {
+  background: linear-gradient(135deg, #ff9eb1, #c5a8ff);
+  color: white;
+  border: none;
+  padding: 16px 42px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(255, 158, 177, 0.4);
+  letter-spacing: 1px;
+}
+
+.msg-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(197, 168, 255, 0.6);
+  background: linear-gradient(135deg, #ffafc1, #d0b8ff);
+}
+
+.personal-msg {
+  margin-top: 1.8rem;
+}
+
+.typing-text {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #5a4a66;
+  line-height: 1.7;
+  max-width: 500px;
+  padding: 0 1rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: inherit;
+}
+
+.typing-text::after {
+  content: '|';
+  animation: blink 1s infinite;
+  color: #ff6b9d;
+  margin-left: 4px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.balloon {
+  position: relative;
+  display: inline-block;
+  margin-top: 2rem;
+  cursor: pointer;
+  animation: float 3s ease-in-out infinite;
+}
+
+.balloon-body {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  transition: transform 0.2s;
+}
+
+.balloon:hover .balloon-body {
+  transform: scale(1.15);
+}
+
+.balloon-text {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff9eb1;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  animation: fadeInUp 0.5s 2.5s forwards;
+}
+
+.balloon-tail {
+  width: 4px;
+  height: 30px;
+  background: #ff9eb1;
+  margin: -4px auto 0;
+  border-radius: 0 0 4px 4px;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .heart {
+    font-size: 6rem;
+  }
+  
+  .click-text {
+    font-size: 1.2rem;
+  }
+  
+  .birthday-heading {
+    font-size: 2.6rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .msg-button {
+    font-size: 1.2rem;
+    padding: 14px 32px;
+  }
+  
+  .typing-text {
+    font-size: 1.2rem;
+  }
+  
+  .balloon-body {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heart {
+    font-size: 4.5rem;
+  }
+  
+  .birthday-heading {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+  }
+  
+  .balloon-text {
+    font-size: 1rem;
+    top: -35px;
+  }
+}
